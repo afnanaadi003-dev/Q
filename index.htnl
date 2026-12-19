@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q- — Show Your Talent. Get Taken Up by Your Favourite Idol.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            editorial: {
+              bg: '#F9F8F4',
+              card: '#FFFFFF',
+              border: '#EAE5DC',
+              darkBg: '#0E0F0F',
+              darkCard: '#161818',
+              darkBorder: '#262929',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.3); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glossy Official Q- Photo ID sheen */
+    .id-sheen {
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 62%, rgba(5,150,105,0.12) 100%);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal { animation: modalIn 0.2s ease-out forwards; }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart { animation: heartPop 0.32s ease-out; }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-soft-pulse { animation: softPulse 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-editorial-bg text-stone-900 dark:bg-editorial-darkBg dark:text-stone-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-emerald-800 dark:selection:text-emerald-100">
+
+  <!-- =========================================================
+       STICKY EDITORIAL NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F9F8F4]/90 dark:bg-[#0E0F0F]/90 border-b border-editorial-border dark:border-editorial-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand Mark -->
+      <div class="flex items-center gap-5">
+        <button onclick="switchView('feed')" class="flex items-baseline gap-0.5 group focus:outline-none">
+          <span class="font-serif italic text-3xl font-bold tracking-tight text-stone-900 dark:text-white">Q-<span class="text-emerald-600 dark:text-emerald-400 not-italic">.</span></span>
+          <span class="hidden sm:inline-block ml-1.5 text-[10px] uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400 font-medium">talent &times; idol</span>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button data-nav="feed" onclick="switchView('feed')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors bg-stone-900 text-white dark:bg-white dark:text-stone-900">
+            Feed
+          </button>
+          <button data-nav="directory" onclick="switchView('directory')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800">
+            1,000 Profiles
+          </button>
+          <button data-nav="idols" onclick="switchView('idols')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800">
+            Idol Picks
+          </button>
+          <button data-nav="vlogs" onclick="switchView('vlogs')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800">
+            Vlogs
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="openComposerModal()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-medium shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span class="hidden sm:inline">Submit Talent</span>
+          <span class="sm:hidden">Submit</span>
+        </button>
+
+        <button onclick="openCreateProfileModal()" class="hidden sm:inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard hover:border-amber-500 text-xs font-medium transition-colors">
+          <span>+ Create Q- ID</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <!-- Active Persona Switcher -->
+        <div class="relative">
+          <button onclick="togglePersonaMenu()" id="personaTrigger" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard hover:border-stone-400 transition-colors">
+            <img id="activeAvatarImg" src="" alt="" class="w-7 h-7 rounded-full object-cover ring-2 ring-emerald-500/30" />
+            <span id="activeNameShort" class="hidden md:inline text-xs font-medium max-w-[85px] truncate"></span>
+            <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="personaDropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-xl py-2 z-50">
+            <div class="px-4 py-2.5 border-b border-editorial-border dark:border-editorial-darkBorder">
+              <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Active Q- Photo ID</p>
+              <p id="ddActiveName" class="text-sm font-semibold mt-0.5 truncate"></p>
+              <p id="ddActiveMeta" class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400"></p>
+            </div>
+            <div class="py-1 border-b border-editorial-border dark:border-editorial-darkBorder">
+              <button onclick="openProfileModal(state.activeUserId); closePersonaMenu();" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800">View My Official Q- Photo ID</button>
+              <button onclick="openCreateProfileModal(); closePersonaMenu();" class="w-full text-left px-4 py-2 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:bg-stone-100 dark:hover:bg-stone-800">+ Create Custom Talent / Idol ID</button>
+            </div>
+            <div class="px-4 py-1.5 text-[10px] uppercase tracking-wider text-stone-400">Quick Switch Persona (Idol or Talent)</div>
+            <div id="ddPersonaList" class="max-h-56 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="flex lg:hidden items-center justify-around border-t border-editorial-border dark:border-editorial-darkBorder py-1.5 px-2 bg-[#F9F8F4] dark:bg-[#0E0F0F]">
+      <button data-nav="feed" onclick="switchView('feed')" class="nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900">Feed</button>
+      <button data-nav="directory" onclick="switchView('directory')" class="nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300">1,000 IDs</button>
+      <button data-nav="idols" onclick="switchView('idols')" class="nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300">Idol Picks</button>
+      <button data-nav="vlogs" onclick="switchView('vlogs')" class="nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300">Vlogs</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTAINER
+  ========================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ================== VIEW 1: FEED ================== -->
+    <section id="viewFeed" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- Editorial Hero Banner -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-semibold mb-1.5">1,000 Verified Profiles &middot; All Skill Categories</p>
+              <h1 class="font-serif text-2xl sm:text-3xl leading-snug text-stone-900 dark:text-white">
+                Show your talent. Get <span class="italic text-amber-600 dark:text-amber-400">taken up</span> by your favourite Idol.
+              </h1>
+            </div>
+            <button onclick="openComposerModal('showcase')" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+              Submit Talent &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Category Filter Pills -->
+        <div class="overflow-x-auto no-scrollbar pb-1">
+          <div id="feedCategoryPills" class="flex items-center gap-2 min-w-max"></div>
+        </div>
+
+        <!-- Feed Posts -->
+        <div id="feedContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- Quick Platform Stats -->
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-stone-900 via-stone-800 to-emerald-950 text-white shadow-sm relative overflow-hidden">
+          <div class="id-sheen absolute inset-0 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between mb-3">
+            <span class="font-serif italic text-xl font-bold">Q-<span class="text-emerald-400 not-italic">.</span></span>
+            <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 border border-white/15">LIVE REGISTRY</span>
+          </div>
+          <div class="relative grid grid-cols-3 gap-2 text-center pt-2 border-t border-white/10">
+            <div>
+              <p id="statTotalProfiles" class="font-serif text-xl font-semibold">1,000</p>
+              <p class="text-[10px] uppercase tracking-wider text-stone-300">Profiles</p>
+            </div>
+            <div>
+              <p id="statTotalIdols" class="font-serif text-xl font-semibold text-amber-300">120</p>
+              <p class="text-[10px] uppercase tracking-wider text-stone-300">Idols</p>
+            </div>
+            <div>
+              <p id="statTakenUp" class="font-serif text-xl font-semibold text-emerald-300">0</p>
+              <p class="text-[10px] uppercase tracking-wider text-stone-300">Taken Up</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Idols Scouting Now -->
+        <div class="rounded-3xl p-5 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-soft-pulse"></span>
+              <h2 class="font-serif text-lg">Top Idols Scouting</h2>
+            </div>
+            <button onclick="switchView('idols')" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline">See picks</button>
+          </div>
+          <div id="sidebarIdolsList" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Rising Talent Queue -->
+        <div class="rounded-3xl p-5 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-lg">Rising Talent Queue</h2>
+            <button onclick="switchView('directory')" class="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline">Browse 1,000</button>
+          </div>
+          <div id="sidebarTalentQueue" class="space-y-3"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================== VIEW 2: 1,000 PROFILES DIRECTORY ================== -->
+    <section id="viewDirectory" class="hidden space-y-6">
+      <div class="rounded-3xl p-6 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Official Registry</p>
+            <h1 class="font-serif text-3xl sm:text-4xl">1,000 Verified Profiles</h1>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Search by name, Q-ID (e.g. Q-ID #0042), city, or skill category.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setDirRole('all')" data-drole="all" class="drole-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900">All (1,000)</button>
+            <button onclick="setDirRole('Idol')" data-drole="Idol" class="drole-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Idols</button>
+            <button onclick="setDirRole('Talent')" data-drole="Talent" class="drole-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Talent</button>
+          </div>
+        </div>
+
+        <!-- Search & Category Dropdown -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2 relative">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="dirSearchInput" type="text" oninput="handleDirSearch()" placeholder="Search 1,000 profiles by name, Q-ID #0245, city, or skill..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <select id="dirCategorySelect" onchange="handleDirSearch()" class="px-4 py-2.5 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+        </div>
+
+        <p id="dirCountLabel" class="text-xs text-stone-500 dark:text-stone-400"></p>
+      </div>
+
+      <!-- Paginated Profiles Grid -->
+      <div id="directoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Load More Button -->
+      <div id="dirLoadMoreWrap" class="text-center pt-4">
+        <button onclick="loadMoreDirectory()" class="px-6 py-2.5 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs sm:text-sm font-semibold hover:opacity-90 shadow-sm transition-opacity">
+          Load More Profiles (+24)
+        </button>
+      </div>
+    </section>
+
+    <!-- ================== VIEW 3: IDOL PICKS / TAKEN UP ================== -->
+    <section id="viewIdols" class="hidden space-y-6">
+      <div class="border-b border-editorial-border dark:border-editorial-darkBorder pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-600 dark:text-amber-400 font-semibold mb-1">Mentorship &amp; Scouting</p>
+          <h1 class="font-serif text-3xl sm:text-4xl">Taken Up by Favourite Idols</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Official pairings where established Idols have scouted, adopted, and backed rising Talent.</p>
+        </div>
+        <button onclick="switchView('directory')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm">
+          Scout Talent in 1,000 IDs
+        </button>
+      </div>
+
+      <div id="takenUpGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ================== VIEW 4: VLOGS ================== -->
+    <section id="viewVlogs" class="hidden space-y-6">
+      <div class="border-b border-editorial-border dark:border-editorial-darkBorder pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-sky-600 dark:text-sky-400 font-semibold mb-1">Cinema &amp; Daily Life</p>
+          <h1 class="font-serif text-3xl sm:text-4xl">Talent &amp; Idol Vlogs</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Rehearsal rooms, studio sessions, and daily creative diaries.</p>
+        </div>
+        <button onclick="openComposerModal('vlog')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
+          + Upload Vlog
+        </button>
+      </div>
+      <div id="vlogsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL: OFFICIAL Q- PHOTO ID PROFILE
+  ========================================================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-stone-950/75 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-editorial-bg dark:bg-editorial-darkBg border border-editorial-border dark:border-editorial-darkBorder shadow-2xl relative">
+      <button onclick="closeModal('profileModal')" class="sticky top-4 float-right mr-4 z-20 p-2 rounded-full bg-stone-900/70 hover:bg-stone-900 text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="profileModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CHOOSE FAVOURITE IDOL / TAKE UP
+  ========================================================== -->
+  <div id="idolPickerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">Official Scouting Seal</p>
+          <h2 class="font-serif text-2xl">Choose Favourite Idol</h2>
+        </div>
+        <button onclick="closeModal('idolPickerModal')" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="idolPickerSubtitle" class="text-xs text-stone-500 dark:text-stone-400 mb-3"></p>
+      <input type="text" id="idolPickerSearch" oninput="renderIdolPickerList()" placeholder="Search Idols by name or skill..." class="w-full px-3.5 py-2 mb-3 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      <div id="idolPickerList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: + SUBMIT TALENT POST COMPOSER
+  ========================================================== -->
+  <div id="composerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Publish to Q-</p>
+          <h2 class="font-serif text-2xl">Submit Your Talent</h2>
+        </div>
+        <button onclick="closeModal('composerModal')" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handlePublishPost(event)" class="space-y-4">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-editorial-border dark:border-editorial-darkBorder">
+          <img id="compAvatar" src="" class="w-10 h-10 rounded-full object-cover" />
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] text-stone-400 uppercase tracking-wider">Submitting as</p>
+            <p id="compName" class="text-sm font-semibold truncate"></p>
+          </div>
+          <span id="compId" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">Skill Category</label>
+            <select id="compSkill" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">Submission Type</label>
+            <select id="compType" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="showcase">Talent Showcase / Audition</option>
+              <option value="thought">Thought / Reflection</option>
+              <option value="image">Photo Update</option>
+              <option value="vlog">Daily Life Vlog</option>
+              <option value="milestone">Important Life Milestone</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">Headline / Title</label>
+          <input id="compTitle" type="text" placeholder="e.g., Original Acoustic Piece — Late Night Take" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">Description / Thought</label>
+          <textarea id="compContent" rows="3" required placeholder="Tell Idols about your craft, inspiration, or story..." class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm font-serif focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">Tag Your Favourite Idol to Review / Take Up</label>
+          <select id="compTargetIdol" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-stone-500">Attach Image / Video (Optional)</label>
+          <input type="file" accept="image/*,video/*" onchange="handleCompFile(event)" class="text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-emerald-50 file:text-emerald-700" />
+          <input id="compMediaUrl" type="url" placeholder="Or paste image/video URL (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('composerModal')" class="px-4 py-2 rounded-full text-xs font-medium text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">Publish Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: + CREATE CUSTOM Q- PHOTO ID
+  ========================================================== -->
+  <div id="createProfileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">Official Q- Registry</p>
+          <h2 class="font-serif text-2xl">Create Your Q- Photo ID</h2>
+        </div>
+        <button onclick="closeModal('createProfileModal')" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateProfile(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">Full Name</label>
+            <input id="cpName" required type="text" placeholder="e.g., Tanvir Hasan" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">Account Role</label>
+            <select id="cpRole" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Talent">Talent (Showcase &amp; Get Taken Up)</option>
+              <option value="Idol">Idol (Scout &amp; Mentor Talent)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">Primary Skill</label>
+            <select id="cpSkill" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1">City</label>
+            <input id="cpCity" type="text" placeholder="e.g., Dhaka, Bangladesh" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">Short Bio</label>
+          <textarea id="cpBio" rows="2" placeholder="Describe your craft and creative goals..." class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">Life Mantra</label>
+          <input id="cpMantra" type="text" placeholder="e.g., Show up before the spotlight finds you." class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm font-serif italic focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('createProfileModal')" class="px-4 py-2 rounded-full text-xs font-medium text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm">Issue Q- Photo ID</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: VLOG PLAYER
+  ========================================================== -->
+  <div id="vlogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-stone-950/85 backdrop-blur-md">
+    <div class="animate-modal w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#111313] text-white border border-stone-800 shadow-2xl">
+      <div id="vlogModalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-5 py-2.5 rounded-full bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-medium shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ZERO-DEPENDENCY JS ENGINE (1,000 PROFILES)
+  ========================================================== -->
+  <script>
+    const STORAGE_KEY = 'q_talent_platform_v1';
+
+    const SKILL_CATEGORIES = [
+      'Acting', 'Modeling', 'Singing & Vocals', 'Filmmaking', 'Dance',
+      'Writing & Poetry', 'Music Production', 'Photography', 'Comedy',
+      'Visual Art', 'Sports & Fitness', 'Tech & AI', 'Fashion Design'
+    ];
+
+    const FIRST_NAMES = [
+      'Aarav', 'Zara', 'Nadia', 'Rohan', 'Elena', 'Julian', 'Sora', 'Amara', 'Mateo', 'Farhan',
+      'Ayesha', 'Liam', 'Maya', 'Ishaan', 'Anika', 'Noah', 'Chloe', 'Arjun', 'Priya', 'Omar',
+      'Sadia', 'Ethan', 'Yuki', 'Kabir', 'Lina', 'Rafiq', 'Sophia', 'Dev', 'Hana', 'Tariq',
+      'Meera', 'Lucas', 'Noor', 'Victor', 'Tania', 'Samir', 'Aria', 'Kian', 'Diya', 'Imran',
+      'Leila', 'Felix', 'Riya', 'Daniel', 'Sana', 'Marcus', 'Mina', 'Zayan', 'Eva', 'Nabil'
+    ];
+
+    const LAST_NAMES = [
+      'Sen', 'Rahman', 'Chowdhury', 'Vance', 'Rostova', 'Takahashi', 'Okafor', 'Silva', 'Ahmed', 'Khan',
+      'Roy', 'Hossain', 'Patel', 'Islam', 'Das', 'Fernandez', 'Kim', 'Sato', 'Bennett', 'Moreau',
+      'Bhattacharya', 'Karim', 'Siddiqui', 'Kapoor', 'Rossi', 'Muller', 'Alvarez', 'Haque', 'Bose', 'Nair',
+      'Jahan', 'Costa', 'Park', 'Ibrahim', 'Malik', 'Verma', 'Kaur', 'Choudhury', 'Qureshi', 'Zaman'
+    ];
+
+    const CITIES = [
+      'Dhaka, Bangladesh', 'Chattogram, Bangladesh', 'London, UK', 'Mumbai, India', 'Kolkata, India',
+      'Tokyo, Japan', 'Paris, France', 'New York, USA', 'Toronto, Canada', 'Milan, Italy',
+      'Seoul, South Korea', 'Dubai, UAE', 'Singapore', 'Berlin, Germany', 'Madrid, Spain',
+      'Sydney, Australia', 'Sylhet, Bangladesh', 'Cox’s Bazar, Bangladesh', 'Austin, USA', 'Los Angeles, USA'
+    ];
+
+    const MANTRAS = [
+      'Show up before the spotlight finds you.',
+      'Stillness is where every honest performance begins.',
+      'Craft is quiet persistence repeated daily.',
+      'Make something brave enough to be remembered.',
+      'Let your work introduce you before your name does.',
+      'Light changes every minute; stay soft enough to catch it.',
+      'Create with honesty, mentor with generosity.'
+    ];
+
+    const AVATAR_PALETTES = [
+      ['#065f46', '#10b981'], ['#0c4a6e', '#38bdf8'], ['#78350f', '#fbbf24'],
+      ['#1e1b4b', '#818cf8'], ['#4c0519', '#fb7185'], ['#134e4a', '#2dd4bf'],
+      ['#1c1917', '#a8a29e'], ['#3b0764', '#c084fc'], ['#172554', '#60a5fa']
+    ];
+
+    // Generate crisp offline-instant SVG editorial monogram portrait
+    function makeAvatarSvg(name, seed) {
+      const parts = name.trim().split(/\s+/);
+      const initials = ((parts[0]?.[0] || 'Q') + (parts[1]?.[0] || '')).toUpperCase();
+      const [c1, c2] = AVATAR_PALETTES[seed % AVATAR_PALETTES.length];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="240" height="240" fill="url(#g${seed})"/>
+        <circle cx="195" cy="45" r="55" fill="rgba(255,255,255,0.1)"/>
+        <text x="120" y="138" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="78" font-weight="700" fill="#ffffff" letter-spacing="2">${initials}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Barcode SVG for official Q- Photo ID Card
+    function barcodeSvg(seed) {
+      let bars = '';
+      for (let i = 0; i < 24; i++) {
+        const w = ((seed + i * 7) % 3) + 1;
+        const x = i * 6;
+        bars += `<rect x="${x}" y="0" width="${w}" height="24" fill="currentColor" opacity="${(i % 2 === 0) ? 0.85 : 0.45}"/>`;
+      }
+      return `<svg class="w-36 h-6" viewBox="0 0 144 24" fill="none">${bars}</svg>`;
+    }
+
+    // Deterministic 1,000 profile generator
+    function generateThousandProfiles() {
+      const list = [];
+      for (let i = 1; i <= 1000; i++) {
+        const fn = FIRST_NAMES[(i * 13 + 3) % FIRST_NAMES.length];
+        const ln = LAST_NAMES[(i * 17 + 7) % LAST_NAMES.length];
+        const name = `${fn} ${ln}`;
+        const skill = SKILL_CATEGORIES[(i - 1) % SKILL_CATEGORIES.length];
+        const city = CITIES[(i * 11 + 5) % CITIES.length];
+        const isIdol = i <= 120; // First 120 are established Idols who can scout/take up talent
+        const qId = `Q-ID #${String(i).padStart(4, '0')}`;
+        const followers = isIdol
+          ? 85000 + ((i * 7919) % 850000)
+          : 420 + ((i * 1301) % 48000);
+
+        list.push({
+          id: `q_${i}`,
+          qId,
+          index: i,
+          name,
+          handle: `@${(fn + ln + i).toLowerCase()}`,
+          role: isIdol ? 'Idol' : 'Talent',
+          skill,
+          city,
+          bio: isIdol
+            ? `Established ${skill} Idol & mentor based in ${city}. Actively scouting bold emerging voices on Q-.`
+            : `Rising ${skill} creator from ${city} building an original portfolio and seeking Idol mentorship.`,
+          mantra: MANTRAS[i % MANTRAS.length],
+          followers,
+          avatar: makeAvatarSvg(name, i),
+          verified: isIdol || i % 3 === 0,
+          takenUpByIdolId: (!isIdol && i % 7 === 0) ? `q_${((i * 3) % 120) + 1}` : null
+        });
+      }
+      return list;
+    }
+
+    // Initial editorial feed posts
+    function generateInitialPosts() {
+      return [
+        {
+          id: 'post_1',
+          authorId: 'q_1',
+          type: 'milestone',
+          skill: 'Acting',
+          title: 'Now Scouting 5 New Voices for Autumn Feature',
+          content: 'I am opening my Q- Idol slot this month for five fearless actors and writers. Submit a 2-minute monologue or thought reflection and tag me — I personally review every submission.',
+          timestamp: '2h ago',
+          likes: 14820,
+          liked: false,
+          bookmarked: true,
+          comments: [{ author: 'Zara Rahman', text: 'Submitting my monologue tonight!', time: '1h ago' }]
+        },
+        {
+          id: 'post_2',
+          authorId: 'q_126',
+          type: 'showcase',
+          skill: 'Writing & Poetry',
+          title: 'Midnight Letter to the Unseen Stage',
+          content: 'We rehearse in bedrooms and quiet rooftops long before anyone turns on a spotlight. If your craft keeps you awake, you are already on the right path.',
+          timestamp: '4h ago',
+          likes: 3820,
+          liked: true,
+          bookmarked: false,
+          targetIdolId: 'q_6',
+          comments: []
+        },
+        {
+          id: 'post_3',
+          authorId: 'q_123',
+          type: 'vlog',
+          skill: 'Singing & Vocals',
+          title: '6 AM Vocal Warm-Up & Rainy Studio Session',
+          content: 'Recording a stripped acoustic demo before morning classes. Sharing my rehearsal routine, breathing drills, and the raw final take.',
+          duration: '04:12',
+          views: '38K views',
+          timestamp: '7h ago',
+          likes: 5210,
+          liked: false,
+          bookmarked: false,
+          targetIdolId: 'q_3',
+          chapters: [
+            { time: '00:00', label: 'Morning Tea & Breathing Warm-Up' },
+            { time: '01:25', label: 'First Acoustic Chord Progression' },
+            { time: '02:50', label: 'Raw Vocal Take in Studio' }
+          ],
+          comments: []
+        },
+        {
+          id: 'post_4',
+          authorId: 'q_124',
+          type: 'showcase',
+          skill: 'Filmmaking',
+          title: 'One-Light Night Cinematography Study',
+          content: 'Shot an entire two-minute scene using a single practical streetlamp and handheld 35mm framing. No budget, just rhythm and shadow.',
+          timestamp: '1d ago',
+          likes: 2940,
+          liked: false,
+          bookmarked: false,
+          targetIdolId: 'q_4',
+          comments: []
+        }
+      ];
+    }
+
+    // Application State
+    let state = {
+      theme: 'light',
+      view: 'feed',
+      feedCategory: 'All',
+      dirRole: 'all',
+      dirPage: 1,
+      dirPageSize: 24,
+      activeUserId: 'q_121', // Starts as a Talent so user can immediately experience submitting & picking an Idol
+      profiles: [],
+      posts: [],
+      followedIds: ['q_1', 'q_4'],
+      takenUpMap: {}, // talentId -> idolId
+      customProfiles: [],
+      expandedComments: {}
+    };
+
+    let tempCompMedia = '';
+    let tempCompMediaType = 'image';
+    let pickerTalentId = null;
+
+    // Load & Save
+    function loadState() {
+      const baseProfiles = generateThousandProfiles();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || 'light';
+          state.activeUserId = parsed.activeUserId || 'q_121';
+          state.customProfiles = Array.isArray(parsed.customProfiles) ? parsed.customProfiles : [];
+          state.posts = Array.isArray(parsed.posts) && parsed.posts.length ? parsed.posts : generateInitialPosts();
+          state.followedIds = Array.isArray(parsed.followedIds) ? parsed.followedIds : ['q_1', 'q_4'];
+          state.takenUpMap = parsed.takenUpMap || {};
+        } else {
+          state.posts = generateInitialPosts();
+        }
+      } catch (e) {
+        state.posts = generateInitialPosts();
+      }
+      state.profiles = [...state.customProfiles, ...baseProfiles];
+
+      // Seed default takenUpMap from generated profiles if empty
+      state.profiles.forEach(p => {
+        if (p.takenUpByIdolId && !state.takenUpMap[p.id]) {
+          state.takenUpMap[p.id] = p.takenUpByIdolId;
+        }
+      });
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          activeUserId: state.activeUserId,
+          customProfiles: state.customProfiles,
+          posts: state.posts,
+          followedIds: state.followedIds,
+          takenUpMap: state.takenUpMap
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      showToast(state.theme === 'dark' ? 'Dark editorial mode' : 'Light editorial mode');
+    }
+
+    function getProfile(id) {
+      return state.profiles.find(p => p.id === id) || state.profiles[0];
+    }
+
+    function fmtNum(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function verifiedBadge(isIdol = false) {
+      const color = isIdol ? 'text-amber-500' : 'text-emerald-500';
+      return `<svg class="w-4 h-4 ${color} shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>`;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Navigation
+    function switchView(view) {
+      state.view = view;
+      ['feed', 'directory', 'idols', 'vlogs'].forEach(v => {
+        document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.nav === view;
+        b.className = active
+          ? 'nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800';
+      });
+      document.querySelectorAll('.nav-btn-m').forEach(b => {
+        const active = b.dataset.nav === view;
+        b.className = active
+          ? 'nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'nav-btn-m flex-1 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300';
+      });
+      if (view === 'directory') renderDirectory();
+      if (view === 'idols') renderTakenUpGrid();
+      if (view === 'vlogs') renderVlogsGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Persona Menu
+    function renderHeaderUser() {
+      const u = getProfile(state.activeUserId);
+      document.getElementById('activeAvatarImg').src = u.avatar;
+      document.getElementById('activeNameShort').textContent = u.name.split(' ')[0];
+      document.getElementById('ddActiveName').textContent = u.name;
+      document.getElementById('ddActiveMeta').textContent = `${u.role} · ${u.qId}`;
+
+      const switchCandidates = [...state.customProfiles, ...state.profiles.slice(state.customProfiles.length, state.customProfiles.length + 3), getProfile('q_121'), getProfile('q_122')];
+      const unique = Array.from(new Map(switchCandidates.map(p => [p.id, p])).values());
+      document.getElementById('ddPersonaList').innerHTML = unique.map(p => `
+        <button onclick="switchPersona('${p.id}')" class="w-full px-4 py-2 flex items-center gap-2.5 text-left hover:bg-stone-100 dark:hover:bg-stone-800 ${p.id === state.activeUserId ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : ''}">
+          <img src="${p.avatar}" class="w-7 h-7 rounded-full object-cover" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium truncate">${esc(p.name)}</p>
+            <p class="text-[10px] text-stone-400 truncate">${p.role} &middot; ${p.skill} &middot; ${p.qId}</p>
+          </div>
+          ${p.id === state.activeUserId ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
+        </button>
+      `).join('');
+    }
+
+    function togglePersonaMenu() {
+      document.getElementById('personaDropdown').classList.toggle('hidden');
+    }
+    function closePersonaMenu() {
+      document.getElementById('personaDropdown').classList.add('hidden');
+    }
+    function switchPersona(id) {
+      state.activeUserId = id;
+      saveState();
+      renderHeaderUser();
+      closePersonaMenu();
+      const u = getProfile(id);
+      showToast(`Acting as ${u.name} (${u.role})`);
+    }
+
+    // Sidebar Stats & Lists
+    function renderSidebar() {
+      const idolCount = state.profiles.filter(p => p.role === 'Idol').length;
+      const takenCount = Object.keys(state.takenUpMap).length;
+      document.getElementById('statTotalProfiles').textContent = state.profiles.length.toLocaleString();
+      document.getElementById('statTotalIdols').textContent = idolCount.toLocaleString();
+      document.getElementById('statTakenUp').textContent = takenCount.toLocaleString();
+
+      const topIdols = state.profiles.filter(p => p.role === 'Idol').slice(0, 5);
+      document.getElementById('sidebarIdolsList').innerHTML = topIdols.map(p => `
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="openProfileModal('${p.id}')" class="flex items-center gap-2.5 min-w-0 text-left group">
+            <img src="${p.avatar}" class="w-9 h-9 rounded-full object-cover ring-2 ring-amber-400/40" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <p class="text-xs font-semibold truncate group-hover:text-amber-600">${esc(p.name)}</p>
+                ${verifiedBadge(true)}
+              </div>
+              <p class="text-[10px] text-stone-400 truncate">${esc(p.skill)} &middot; ${p.qId}</p>
+            </div>
+          </button>
+          <button onclick="toggleFollow('${p.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold ${state.followedIds.includes(p.id) ? 'bg-stone-100 dark:bg-stone-800 text-stone-500' : 'bg-stone-900 dark:bg-white text-white dark:text-stone-900'}">${state.followedIds.includes(p.id) ? 'Following' : 'Follow'}</button>
+        </div>
+      `).join('');
+
+      const rising = state.profiles.filter(p => p.role === 'Talent' && !state.takenUpMap[p.id]).slice(0, 4);
+      document.getElementById('sidebarTalentQueue').innerHTML = rising.map(p => `
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="openProfileModal('${p.id}')" class="flex items-center gap-2.5 min-w-0 text-left group">
+            <img src="${p.avatar}" class="w-9 h-9 rounded-full object-cover" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate group-hover:text-emerald-600">${esc(p.name)}</p>
+              <p class="text-[10px] text-stone-400 truncate">${esc(p.skill)} &middot; ${esc(p.city.split(',')[0])}</p>
+            </div>
+          </button>
+          <button onclick="openIdolPicker('${p.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 hover:bg-amber-200">Take Up</button>
+        </div>
+      `).join('');
+    }
+
+    // Feed Categories
+    function renderFeedCategories() {
+      const cats = ['All', ...SKILL_CATEGORIES];
+      document.getElementById('feedCategoryPills').innerHTML = cats.map(c => `
+        <button onclick="setFeedCategory('${esc(c)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+          state.feedCategory === c
+            ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm'
+            : 'bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-emerald-500'
+        }">${esc(c)}</button>
+      `).join('');
+    }
+
+    function setFeedCategory(cat) {
+      state.feedCategory = cat;
+      renderFeedCategories();
+      renderFeed();
+    }
+
+    // Render Editorial Feed
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const list = state.feedCategory === 'All'
+        ? state.posts
+        : state.posts.filter(p => p.skill === state.feedCategory);
+
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-3xl p-10 text-center bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder">
+          <p class="font-serif italic text-lg text-stone-500">No submissions yet in ${esc(state.feedCategory)}.</p>
+          <button onclick="openComposerModal('showcase')" class="mt-4 px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold">Be the first to submit</button>
+        </div>`;
+        return;
+      }
+      container.innerHTML = list.map(post => buildPostHtml(post)).join('');
+    }
+
+    function buildPostHtml(post) {
+      const author = getProfile(post.authorId);
+      const idolId = state.takenUpMap[author.id] || post.targetIdolId;
+      const idol = idolId ? getProfile(idolId) : null;
+      const isTaken = !!state.takenUpMap[author.id];
+      const commentsOpen = !!state.expandedComments[post.id];
+
+      return `
+        <article class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-editorial-darkCard border ${post.type === 'milestone' ? 'border-amber-300 dark:border-amber-700/70' : 'border-editorial-border dark:border-editorial-darkBorder'} shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <button onclick="openProfileModal('${author.id}')" class="flex items-center gap-3 text-left min-w-0 group">
+              <img src="${author.avatar}" class="w-11 h-11 rounded-full object-cover ring-2 ${author.role === 'Idol' ? 'ring-amber-400/50' : 'ring-emerald-500/20'}" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-semibold truncate group-hover:text-emerald-600">${esc(author.name)}</span>
+                  ${verifiedBadge(author.role === 'Idol')}
+                  <span class="hidden sm:inline text-[10px] font-mono text-stone-400">${author.qId}</span>
+                </div>
+                <p class="text-[11px] text-stone-500 truncate">${author.role} &middot; ${esc(post.skill)} &middot; ${esc(post.timestamp)}</p>
+              </div>
+            </button>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300">${esc(post.type)}</span>
+          </div>
+
+          <div class="mt-4">
+            ${post.title ? `<h3 class="font-serif text-xl sm:text-2xl mb-1.5 leading-snug">${esc(post.title)}</h3>` : ''}
+            ${post.type === 'thought'
+              ? `<blockquote class="font-serif italic text-lg sm:text-xl leading-relaxed pl-4 border-l-2 border-emerald-500 py-1">“${esc(post.content)}”</blockquote>`
+              : `<p class="text-sm sm:text-[15px] leading-relaxed text-stone-700 dark:text-stone-200">${esc(post.content)}</p>`
+            }
+          </div>
+
+          ${post.media ? `
+            <div class="mt-4 rounded-2xl overflow-hidden border border-editorial-border dark:border-editorial-darkBorder bg-stone-900">
+              ${post.mediaType === 'video'
+                ? `<video src="${post.media}" controls class="w-full max-h-[460px]"></video>`
+                : `<img src="${post.media}" class="w-full max-h-[460px] object-cover" />`
+              }
+            </div>
+          ` : ''}
+
+          ${post.type === 'vlog' ? `
+            <button onclick="openVlogModal('${post.id}')" class="mt-4 w-full py-3 px-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/50 flex items-center justify-between text-sky-800 dark:text-sky-300 text-xs font-semibold hover:bg-sky-100 transition-colors">
+              <span>▶ Watch Daily Life Vlog (${esc(post.duration || '03:45')})</span>
+              <span>${esc(post.views || 'New')}</span>
+            </button>
+          ` : ''}
+
+          <!-- Taken Up by Idol Seal Banner -->
+          ${author.role === 'Talent' ? `
+            <div class="mt-4 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 ${isTaken ? 'bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50' : 'bg-stone-50 dark:bg-stone-800/50 border border-editorial-border dark:border-editorial-darkBorder'}">
+              ${isTaken && idol
+                ? `<span class="text-xs font-medium text-amber-800 dark:text-amber-300">★ <strong>TAKEN UP</strong> by <button onclick="openProfileModal('${idol.id}')" class="underline hover:text-amber-600">${esc(idol.name)}</button> [${idol.qId}]</span>`
+                : `<span class="text-xs text-stone-500">${idol ? `Pitched to Idol: <strong>${esc(idol.name)}</strong>` : 'Available for an Idol to take up'}</span>`
+              }
+              <button onclick="openIdolPicker('${author.id}')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors">
+                ${isTaken ? 'Change Idol' : 'Choose Favourite Idol'}
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Action Bar -->
+          <div class="mt-4 pt-3 border-t border-editorial-border dark:border-editorial-darkBorder flex items-center justify-between">
+            <div class="flex items-center gap-5">
+              <button onclick="toggleLike('${post.id}')" class="flex items-center gap-1.5 text-xs font-medium ${post.liked ? 'text-rose-500' : 'text-stone-500 hover:text-rose-500'}">
+                <svg class="w-5 h-5 ${post.liked ? 'fill-current animate-heart' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                <span>${fmtNum(post.likes)}</span>
+              </button>
+              <button onclick="toggleComments('${post.id}')" class="flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-emerald-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/></svg>
+                <span>${post.comments.length}</span>
+              </button>
+            </div>
+            <button onclick="toggleBookmark('${post.id}')" class="p-1.5 rounded-full ${post.bookmarked ? 'text-amber-500' : 'text-stone-400 hover:text-amber-500'}">
+              <svg class="w-5 h-5 ${post.bookmarked ? 'fill-current' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
+            </button>
+          </div>
+
+          ${commentsOpen ? `
+            <div class="mt-4 pt-4 border-t border-editorial-border dark:border-editorial-darkBorder space-y-2.5">
+              ${post.comments.map(c => `<div class="p-2.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-xs"><strong>${esc(c.author)}</strong> <span class="text-stone-400 ml-1">${esc(c.time)}</span><p class="mt-0.5 text-stone-600 dark:text-stone-300">${esc(c.text)}</p></div>`).join('')}
+              <form onsubmit="addComment(event, '${post.id}')" class="flex gap-2">
+                <input id="cInput_${post.id}" required type="text" placeholder="Write a reflection..." class="flex-1 px-3.5 py-1.5 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <button class="px-4 py-1.5 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-medium">Post</button>
+              </form>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    // 1,000 Profiles Directory with fast pagination
+    function setDirRole(role) {
+      state.dirRole = role;
+      state.dirPage = 1;
+      document.querySelectorAll('.drole-btn').forEach(b => {
+        const active = b.dataset.drole === role;
+        b.className = active
+          ? 'drole-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'drole-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300';
+      });
+      renderDirectory();
+    }
+
+    function handleDirSearch() {
+      state.dirPage = 1;
+      renderDirectory();
+    }
+
+    function getFilteredDirectory() {
+      const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
+      const cat = document.getElementById('dirCategorySelect').value || 'All';
+      return state.profiles.filter(p => {
+        if (state.dirRole !== 'all' && p.role !== state.dirRole) return false;
+        if (cat !== 'All' && p.skill !== cat) return false;
+        if (q) {
+          return p.name.toLowerCase().includes(q) ||
+                 p.qId.toLowerCase().includes(q) ||
+                 p.city.toLowerCase().includes(q) ||
+                 p.skill.toLowerCase().includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderDirectory() {
+      const filtered = getFilteredDirectory();
+      const slice = filtered.slice(0, state.dirPage * state.dirPageSize);
+      document.getElementById('dirCountLabel').textContent = `Showing ${slice.length} of ${filtered.length.toLocaleString()} matching profiles`;
+      document.getElementById('dirLoadMoreWrap').classList.toggle('hidden', slice.length >= filtered.length);
+
+      document.getElementById('directoryGrid').innerHTML = slice.map(p => {
+        const idolId = state.takenUpMap[p.id];
+        const idol = idolId ? getProfile(idolId) : null;
+        return `
+          <div class="rounded-3xl p-4 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <img onclick="openProfileModal('${p.id}')" src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover cursor-pointer ring-2 ${p.role === 'Idol' ? 'ring-amber-400/60' : 'ring-emerald-500/20'}" />
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${p.role === 'Idol' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300'}">${p.qId}</span>
+            </div>
+            <div class="mt-3">
+              <div class="flex items-center gap-1">
+                <h3 onclick="openProfileModal('${p.id}')" class="font-serif text-lg leading-snug truncate cursor-pointer hover:text-emerald-600">${esc(p.name)}</h3>
+                ${verifiedBadge(p.role === 'Idol')}
+              </div>
+              <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400">${esc(p.role)} &middot; ${esc(p.skill)}</p>
+              <p class="text-[11px] text-stone-400 mt-0.5 truncate">${esc(p.city)}</p>
+              ${idol ? `<p class="mt-2 text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 truncate">★ Taken up by ${esc(idol.name)}</p>` : ''}
+            </div>
+            <div class="mt-4 pt-3 border-t border-editorial-border dark:border-editorial-darkBorder flex items-center justify-between text-[11px] mt-auto">
+              <span class="text-stone-500"><strong>${fmtNum(p.followers)}</strong> followers</span>
+              <button onclick="openProfileModal('${p.id}')" class="font-semibold text-stone-900 dark:text-white hover:text-emerald-600">Photo ID &rarr;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadMoreDirectory() {
+      state.dirPage += 1;
+      renderDirectory();
+    }
+
+    // Idol Picks / Taken Up View
+    function renderTakenUpGrid() {
+      const entries = Object.entries(state.takenUpMap).slice(0, 60);
+      document.getElementById('takenUpGrid').innerHTML = entries.map(([talentId, idolId]) => {
+        const talent = getProfile(talentId);
+        const idol = getProfile(idolId);
+        return `
+          <div class="rounded-3xl p-5 bg-white dark:bg-editorial-darkCard border border-amber-200 dark:border-amber-800/50 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400">
+              <span>★ Official Taken Up Seal</span>
+              <span>${esc(talent.skill)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <button onclick="openProfileModal('${talent.id}')" class="flex items-center gap-2.5 min-w-0 text-left">
+                <img src="${talent.avatar}" class="w-12 h-12 rounded-2xl object-cover" />
+                <div class="min-w-0">
+                  <p class="font-serif text-sm font-medium truncate">${esc(talent.name)}</p>
+                  <p class="text-[10px] font-mono text-stone-400">${talent.qId}</p>
+                </div>
+              </button>
+              <span class="text-amber-500 font-serif italic text-lg">&rarr;</span>
+              <button onclick="openProfileModal('${idol.id}')" class="flex items-center gap-2 min-w-0 text-right justify-end">
+                <div class="min-w-0">
+                  <p class="font-serif text-sm font-medium truncate">${esc(idol.name)}</p>
+                  <p class="text-[10px] font-mono text-amber-600">${idol.qId}</p>
+                </div>
+                <img src="${idol.avatar}" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-400" />
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Vlogs Grid
+    function renderVlogsGrid() {
+      const vlogs = state.posts.filter(p => p.type === 'vlog');
+      document.getElementById('vlogsGrid').innerHTML = vlogs.map(p => {
+        const a = getProfile(p.authorId);
+        return `
+          <div onclick="openVlogModal('${p.id}')" class="rounded-3xl p-5 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm hover:shadow-md cursor-pointer transition-all">
+            <div class="flex items-center gap-2.5 mb-3">
+              <img src="${a.avatar}" class="w-9 h-9 rounded-full object-cover" />
+              <div>
+                <p class="text-xs font-semibold">${esc(a.name)}</p>
+                <p class="text-[10px] text-stone-400">${esc(p.skill)} &middot; ${esc(p.duration || '03:45')}</p>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl mb-1.5">${esc(p.title)}</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">${esc(p.content)}</p>
+            <div class="mt-4 text-xs font-semibold text-sky-600 dark:text-sky-400">▶ Play Vlog Storyboard &rarr;</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Official Q- Photo ID Profile Modal
+    function openProfileModal(id) {
+      const p = getProfile(id);
+      const idolId = state.takenUpMap[p.id];
+      const idol = idolId ? getProfile(idolId) : null;
+      const isFollowing = state.followedIds.includes(p.id);
+      const authored = state.posts.filter(x => x.authorId === p.id);
+
+      document.getElementById('profileModalContent').innerHTML = `
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Glossy Official Q- Photo ID Card -->
+          <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-stone-900 via-stone-800 to-emerald-950 text-white shadow-xl relative overflow-hidden">
+            <div class="id-sheen absolute inset-0 pointer-events-none"></div>
+            <div class="relative flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <span class="font-serif italic text-2xl font-bold">Q-<span class="text-emerald-400 not-italic">.</span></span>
+                <p class="text-[9px] uppercase tracking-[0.26em] text-stone-300 mt-0.5">Official Talent &amp; Idol Photo ID</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/10 border border-white/20 text-emerald-300">${p.qId}</span>
+                <p class="text-[10px] uppercase tracking-wider text-amber-300 mt-1.5 font-semibold">${p.role} &middot; ${esc(p.skill)}</p>
+              </div>
+            </div>
+
+            <div class="relative mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <img src="${p.avatar}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-white/15 shadow-lg" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 class="font-serif text-2xl sm:text-3xl">${esc(p.name)}</h2>
+                  ${verifiedBadge(p.role === 'Idol')}
+                </div>
+                <p class="text-xs text-stone-300 mt-0.5">${esc(p.handle)} &middot; ${esc(p.city)}</p>
+                <p class="text-sm font-serif italic text-emerald-200 mt-2">“${esc(p.mantra)}”</p>
+                <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-stone-300">
+                  <span><strong class="text-white">${fmtNum(p.followers)}</strong> followers</span>
+                  ${idol ? `<span class="text-amber-300">★ Taken up by <strong>${esc(idol.name)}</strong></span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="relative mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-white/80">
+              ${barcodeSvg(p.index || 42)}
+              <div class="flex items-center gap-2">
+                <button onclick="toggleFollow('${p.id}')" class="px-4 py-1.5 rounded-full text-xs font-semibold ${isFollowing ? 'bg-white/15 text-white' : 'bg-emerald-500 text-white hover:bg-emerald-600'}">${isFollowing ? 'Following' : 'Follow'}</button>
+                ${p.role === 'Talent' ? `<button onclick="openIdolPicker('${p.id}')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white">${idol ? 'Change Idol' : 'Get Taken Up'}</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <div>
+            <h3 class="text-xs uppercase tracking-widest text-stone-400 font-semibold mb-1.5">About</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${esc(p.bio)}</p>
+          </div>
+
+          <!-- Authored Submissions -->
+          <div>
+            <h3 class="text-xs uppercase tracking-widest text-stone-400 font-semibold mb-3">Submissions (${authored.length})</h3>
+            ${authored.length
+              ? `<div class="space-y-4">${authored.map(x => buildPostHtml(x)).join('')}</div>`
+              : `<p class="text-xs italic text-stone-400">No posts submitted yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+      document.getElementById('profileModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Choose Favourite Idol / Take Up Modal
+    function openIdolPicker(talentId) {
+      pickerTalentId = talentId;
+      const talent = getProfile(talentId);
+      document.getElementById('idolPickerSubtitle').textContent = `Select the Idol who is taking up ${talent.name} (${talent.skill}).`;
+      document.getElementById('idolPickerSearch').value = '';
+      renderIdolPickerList();
+      document.getElementById('idolPickerModal').classList.remove('hidden');
+    }
+
+    function renderIdolPickerList() {
+      const q = (document.getElementById('idolPickerSearch').value || '').toLowerCase();
+      const idols = state.profiles.filter(p => p.role === 'Idol' && (
+        p.name.toLowerCase().includes(q) || p.skill.toLowerCase().includes(q) || p.qId.toLowerCase().includes(q)
+      )).slice(0, 30);
+
+      document.getElementById('idolPickerList').innerHTML = idols.map(idol => `
+        <button onclick="assignIdol('${idol.id}')" class="w-full p-2.5 rounded-2xl border border-editorial-border dark:border-editorial-darkBorder hover:border-amber-500 flex items-center justify-between gap-3 text-left transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${idol.avatar}" class="w-10 h-10 rounded-full object-cover" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate">${esc(idol.name)} <span class="font-mono text-[10px] text-amber-600">${idol.qId}</span></p>
+              <p class="text-[11px] text-stone-400 truncate">${esc(idol.skill)} &middot; ${esc(idol.city)}</p>
+            </div>
+          </div>
+          <span class="shrink-0 px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 text-[10px] font-semibold">Take Up</span>
+        </button>
+      `).join('');
+    }
+
+    function assignIdol(idolId) {
+      if (!pickerTalentId) return;
+      state.takenUpMap[pickerTalentId] = idolId;
+      saveState();
+      closeModal('idolPickerModal');
+      renderSidebar();
+      renderFeed();
+      if (state.view === 'directory') renderDirectory();
+      if (state.view === 'idols') renderTakenUpGrid();
+      const t = getProfile(pickerTalentId);
+      const i = getProfile(idolId);
+      showToast(`${t.name} is now TAKEN UP by ${i.name}!`);
+    }
+
+    // Engagement
+    function toggleLike(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      saveState();
+      renderFeed();
+    }
+    function toggleBookmark(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      p.bookmarked = !p.bookmarked;
+      saveState();
+      renderFeed();
+      showToast(p.bookmarked ? 'Saved to collection' : 'Removed from saved');
+    }
+    function toggleComments(postId) {
+      state.expandedComments[postId] = !state.expandedComments[postId];
+      renderFeed();
+    }
+    function addComment(e, postId) {
+      e.preventDefault();
+      const inp = document.getElementById(`cInput_${postId}`);
+      const text = inp.value.trim();
+      if (!text) return;
+      const p = state.posts.find(x => x.id === postId);
+      p.comments.push({ author: getProfile(state.activeUserId).name, text, time: 'Just now' });
+      saveState();
+      renderFeed();
+    }
+    function toggleFollow(id) {
+      const p = getProfile(id);
+      const idx = state.followedIds.indexOf(id);
+      if (idx >= 0) {
+        state.followedIds.splice(idx, 1);
+        p.followers = Math.max(0, p.followers - 1);
+        showToast(`Unfollowed ${p.name}`);
+      } else {
+        state.followedIds.push(id);
+        p.followers += 1;
+        showToast(`Following ${p.name}`);
+      }
+      saveState();
+      renderSidebar();
+    }
+
+    // Vlog Modal
+    function openVlogModal(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      const a = getProfile(p.authorId);
+      const chaps = p.chapters || [{ time: '00:00', label: 'Intro & Setup' }, { time: '01:30', label: 'Talent Showcase' }];
+      document.getElementById('vlogModalContent').innerHTML = `
+        <div class="p-6 sm:p-7 space-y-5 relative">
+          <button onclick="closeModal('vlogModal')" class="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
+          <div class="rounded-2xl p-10 bg-gradient-to-br from-sky-950 via-stone-900 to-emerald-950 border border-white/10 text-center">
+            <img src="${a.avatar}" class="w-16 h-16 rounded-full mx-auto mb-3 ring-4 ring-sky-500/40" />
+            <p class="font-serif text-xl">${esc(p.title)}</p>
+            <p class="text-xs text-sky-300 mt-1">${esc(a.name)} &middot; ${esc(p.duration || '03:45')}</p>
+          </div>
+          <p class="text-sm text-stone-300 leading-relaxed">${esc(p.content)}</p>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+            <p class="text-[10px] uppercase tracking-widest text-sky-400 font-semibold">Vlog Chapters</p>
+            ${chaps.map(c => `<div class="text-xs flex gap-3"><span class="font-mono text-sky-300">${c.time}</span><span class="text-stone-300">${esc(c.label)}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('vlogModal').classList.remove('hidden');
+    }
+
+    // Composer Modal
+    function openComposerModal(defaultType = 'showcase') {
+      const u = getProfile(state.activeUserId);
+      document.getElementById('compAvatar').src = u.avatar;
+      document.getElementById('compName').textContent = u.name;
+      document.getElementById('compId').textContent = u.qId;
+      document.getElementById('compType').value = defaultType;
+      document.getElementById('compSkill').value = u.skill;
+      tempCompMedia = '';
+      document.getElementById('composerModal').classList.remove('hidden');
+    }
+    function handleCompFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempCompMediaType = file.type.startsWith('video/') ? 'video' : 'image';
+      const reader = new FileReader();
+      reader.onload = ev => { tempCompMedia = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+    function handlePublishPost(e) {
+      e.preventDefault();
+      const post = {
+        id: 'post_' + Date.now(),
+        authorId: state.activeUserId,
+        skill: document.getElementById('compSkill').value,
+        type: document.getElementById('compType').value,
+        title: document.getElementById('compTitle').value.trim(),
+        content: document.getElementById('compContent').value.trim(),
+        targetIdolId: document.getElementById('compTargetIdol').value || null,
+        media: tempCompMedia || document.getElementById('compMediaUrl').value.trim() || '',
+        mediaType: tempCompMediaType,
+        timestamp: 'Just now',
+        likes: 1,
+        liked: true,
+        bookmarked: false,
+        comments: []
+      };
+      state.posts.unshift(post);
+      saveState();
+      closeModal('composerModal');
+      setFeedCategory('All');
+      showToast('Talent submission published!');
+    }
+
+    // Create Custom Profile Modal
+    function openCreateProfileModal() {
+      document.getElementById('createProfileModal').classList.remove('hidden');
+    }
+    function handleCreateProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('cpName').value.trim();
+      const role = document.getElementById('cpRole').value;
+      const skill = document.getElementById('cpSkill').value;
+      const city = document.getElementById('cpCity').value.trim() || 'Dhaka, Bangladesh';
+      const bio = document.getElementById('cpBio').value.trim() || `Verified ${role} specializing in ${skill}.`;
+      const mantra = document.getElementById('cpMantra').value.trim() || 'Show up before the spotlight finds you.';
+      const num = state.profiles.length + 1;
+      const newP = {
+        id: 'custom_' + Date.now(),
+        qId: `Q-ID #${String(num).padStart(4, '0')}`,
+        index: num,
+        name,
+        handle: '@' + name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+        role,
+        skill,
+        city,
+        bio,
+        mantra,
+        followers: 1,
+        verified: true,
+        avatar: makeAvatarSvg(name, num)
+      };
+      state.customProfiles.unshift(newP);
+      state.profiles.unshift(newP);
+      state.activeUserId = newP.id;
+      saveState();
+      closeModal('createProfileModal');
+      renderHeaderUser();
+      renderSidebar();
+      if (state.view === 'directory') renderDirectory();
+      showToast(`Issued ${newP.qId} for ${name}!`);
+      openProfileModal(newP.id);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      const anyOpen = ['profileModal', 'idolPickerModal', 'composerModal', 'createProfileModal', 'vlogModal']
+        .some(mid => !document.getElementById(mid).classList.contains('hidden'));
+      if (!anyOpen) document.body.classList.remove('overflow-hidden');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      // Populate dropdowns
+      const catOpts = SKILL_CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('dirCategorySelect').innerHTML = `<option value="All">All Skill Categories</option>` + catOpts;
+      document.getElementById('compSkill').innerHTML = catOpts;
+      document.getElementById('cpSkill').innerHTML = catOpts;
+      const idolOpts = state.profiles.filter(p => p.role === 'Idol').slice(0, 40)
+        .map(p => `<option value="${p.id}">${esc(p.name)} — ${esc(p.skill)} [${p.qId}]</option>`).join('');
+      document.getElementById('compTargetIdol').innerHTML = `<option value="">-- Open to any Idol --</option>` + idolOpts;
+
+      renderHeaderUser();
+      renderSidebar();
+      renderFeedCategories();
+      renderFeed();
+    });
+  </script>
+</body>
+</html>
